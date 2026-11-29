@@ -11,11 +11,12 @@ function breadthFirstSearch(graph: Graph<any>, startVertex: Vertex<any>): Animat
 
     let animation = new AnimationBuilder();
     let visited = new HashSet<Vertex<any>>();
+    let discovered = new HashSet<Vertex<any>>();
     let discovery: Edge<any>[] = [];
     let queue = new Queue<Vertex<any>>();
     
+    discovered.add(startVertex);
     queue.enqueue(startVertex);
-    
     while (!queue.isEmpty()) {
         let currentVertex = queue.dequeue();
         if (!visited.contains(currentVertex)) {
@@ -33,8 +34,11 @@ function breadthFirstSearch(graph: Graph<any>, startVertex: Vertex<any>): Animat
 
             for (let edge of graph.outgoingEdges(currentVertex)) {
                 let opposite = graph.opposite(currentVertex, edge);
-                discovery.push(...graph.outgoingEdges(currentVertex));
-                queue.enqueue(opposite);
+                if (!discovered.contains(opposite)) {
+                    discovered.add(opposite);
+                    discovery.push(edge);
+                    queue.enqueue(opposite);
+                }
             }
         }
     }
